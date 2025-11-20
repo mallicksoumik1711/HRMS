@@ -31,13 +31,13 @@ namespace hrms_backend.Controllers
                 return Unauthorized(new { message = "Invalid email or password." });
             }
 
-            // Compare plain password (you can add hashing later)
+            // Compare plain password
             if (employee.Password != request.Password)
             {
                 return Unauthorized(new { message = "Invalid email or password." });
             }
 
-            // ✅ Login successful
+            // Login successful
             return Ok(new
             {
                 message = "Login successful!",
@@ -49,7 +49,7 @@ namespace hrms_backend.Controllers
             });
         }
 
-        // DTO class for login request
+        // DTO login req
         public class LoginRequest
         {
             public string Email { get; set; }

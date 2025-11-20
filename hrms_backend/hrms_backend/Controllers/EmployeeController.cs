@@ -79,7 +79,7 @@ namespace hrms_backend.Controllers
             if (newEmployee == null)
                 return BadRequest(new { message = "Invalid employee data." });
 
-            // ✅ Validate EmploymentType
+            // Validate EmploymentType
             var allowedTypes = new[] { "Fulltime", "Parttime", "Contract", "Internship" };
             if (!allowedTypes.Contains(newEmployee.EmploymentType))
             {
@@ -89,7 +89,7 @@ namespace hrms_backend.Controllers
                 });
             }
 
-            // ✅ Auto-set total leaves (HR doesn't send this)
+            // Auto-set total leaves
             newEmployee.TotalLeaves = 60;
 
             _context.employees.Add(newEmployee);
@@ -125,7 +125,7 @@ namespace hrms_backend.Controllers
             if (existingEmployee == null)
                 return NotFound(new { message = "Employee not found" });
 
-            // ✅ Validate EmploymentType before updating
+            // Validate EmploymentType before updating
             var allowedTypes = new[] { "Fulltime", "Parttime", "Contract", "Internship" };
             if (!allowedTypes.Contains(updatedEmployee.EmploymentType))
             {
@@ -146,7 +146,6 @@ namespace hrms_backend.Controllers
             existingEmployee.EmploymentType = updatedEmployee.EmploymentType;
             existingEmployee.JoiningDate = updatedEmployee.JoiningDate;
 
-            // Don’t touch TotalLeaves
             _context.SaveChanges();
 
             return NoContent();

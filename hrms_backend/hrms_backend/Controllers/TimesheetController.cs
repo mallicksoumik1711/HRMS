@@ -16,7 +16,6 @@ namespace hrms_backend.Controllers
             _context = context;
         }
 
-        // GET: api/Timesheet
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Timesheet>>> GetTimesheets()
         {
@@ -29,7 +28,6 @@ namespace hrms_backend.Controllers
             return Ok(timesheets);
         }
 
-        // GET: api/Timesheet/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Timesheet>> GetTimesheet(int id)
         {
@@ -43,7 +41,6 @@ namespace hrms_backend.Controllers
             return Ok(timesheet);
         }
 
-        // GET: api/Timesheet/employee/5
         [HttpGet("employee/{employeeId}")]
         public async Task<ActionResult<IEnumerable<Timesheet>>> GetTimesheetsByEmployee(int employeeId)
         {
@@ -56,7 +53,6 @@ namespace hrms_backend.Controllers
             return Ok(timesheets);
         }
 
-        // GET: api/Timesheet/date/2025-10-18
         [HttpGet("date/{date}")]
         public async Task<ActionResult<IEnumerable<Timesheet>>> GetTimesheetsByDate(string date)
         {
@@ -69,11 +65,9 @@ namespace hrms_backend.Controllers
             return Ok(timesheets);
         }
 
-        // POST: api/Timesheet
         [HttpPost]
         public async Task<ActionResult<Timesheet>> CreateTimesheet(Timesheet timesheet)
         {
-            // Validate EmployeeId exists
             var employeeExists = await _context.employees.AnyAsync(e => e.EmployeeId == timesheet.EmployeeId);
             if (!employeeExists)
                 return BadRequest(new { message = "Invalid EmployeeId. Employee does not exist." });
@@ -84,11 +78,9 @@ namespace hrms_backend.Controllers
             return CreatedAtAction(nameof(GetTimesheets), new { id = timesheet.TimesheetId }, timesheet);
         }
 
-        // POST: api/Timesheet/bulk
         [HttpPost("bulk")]
         public async Task<ActionResult> CreateTimesheets([FromBody] List<Timesheet> timesheets)
         {
-            // Validate all EmployeeIds exist
             var employeeIds = timesheets.Select(t => t.EmployeeId).Distinct();
             var validEmployees = await _context.employees
                 .Where(e => employeeIds.Contains(e.EmployeeId))
@@ -105,7 +97,6 @@ namespace hrms_backend.Controllers
             return Ok(new { message = $"{timesheets.Count} timesheet entries created successfully" });
         }
 
-        // PUT: api/Timesheet/5
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateTimesheet(int id, Timesheet timesheet)
         {
@@ -116,7 +107,6 @@ namespace hrms_backend.Controllers
             if (existing == null)
                 return NotFound(new { message = $"Timesheet with ID {id} not found" });
 
-            // Update all fields
             existing.EmployeeId = timesheet.EmployeeId;
             existing.Date = timesheet.Date;
             existing.Project = timesheet.Project;
@@ -130,7 +120,6 @@ namespace hrms_backend.Controllers
             return Ok(new { message = "Timesheet updated successfully" });
         }
 
-        // DELETE: api/Timesheet/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTimesheet(int id)
         {

@@ -91,7 +91,6 @@ namespace hrms_backend.Controllers
                 return BadRequest(new { message = "Invalid leave request data." });
             }
 
-            // Force status to Pending regardless of user input
             newLeave.Status = "Pending";
 
             _context.leaves.Add(newLeave);
@@ -131,7 +130,7 @@ namespace hrms_backend.Controllers
             return NoContent();
         }
 
-        // PUT — HR/Admin updates leave status only
+        // HR/Admin updates leave status only
         [HttpPut("{id}/status")]
         public IActionResult UpdateLeaveStatus(int id, [FromQuery] string newStatus, [FromQuery] int updaterId)
         {
